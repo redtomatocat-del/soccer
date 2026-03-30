@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>축구 전술 이해하기 — 3-2반</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',sans-serif;background:#0a0f14;color:#d8dee6;line-height:1.7}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,20,.97);border-bottom:1px solid rgba(0,212,170,.12);padding:0 10px;display:flex;overflow-x:auto;gap:0}
+.nav a{-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;flex-shrink:0;padding:11px 12px;font-size:.68em;font-weight:500;color:rgba(255,255,255,.4);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover,.nav a.on{color:#00d4aa;border-bottom-color:#00d4aa}
+.sec{min-height:100vh;padding:52px 16px 40px;max-width:700px;margin:0 auto}
+h1{font-size:1.4em;font-weight:900;color:#00d4aa;margin-bottom:6px}
+h2{font-size:1.05em;font-weight:700;color:#fff;margin:24px 0 8px}
+p{font-size:.82em;color:rgba(255,255,255,.6);margin-bottom:10px}
+.em{color:#00d4aa;font-weight:700}
+.warn{color:#ef4444;font-weight:700}
+.hl{background:rgba(0,212,170,.07);border-left:3px solid #00d4aa;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.8em;line-height:1.7}
+.qbox{background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.12);border-radius:8px;padding:12px;margin:12px 0;font-size:.8em}
+.qbox strong{color:#f59e0b}
+.cv-wrap{position:relative;width:100%;padding-bottom:58%;background:#1a472a;border-radius:8px;margin:12px 0;overflow:hidden;border:1px solid #2a5e3a}
+.cv-wrap canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+.cv-instr{position:absolute;top:5px;left:8px;font-size:.58em;color:rgba(255,255,255,.3)}
+.btns{display:flex;gap:5px;margin:8px 0;flex-wrap:wrap}
+.bt{-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;padding:5px 11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:5px;color:#d8dee6;font-family:'Noto Sans KR';font-size:.68em;cursor:pointer}
+.bt{-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.nav a{-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bt:hover{border-color:#00d4aa;color:#00d4aa}
+.bt.on{background:#00d4aa;color:#000;border-color:#00d4aa;font-weight:700}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.ccard{border-radius:6px;padding:10px;font-size:.75em;line-height:1.6}
+.ccard.bad{border:1px solid rgba(239,68,68,.15);background:rgba(239,68,68,.02)}
+.ccard.bad h4{color:#ef4444;font-size:.82em;margin-bottom:3px}
+.ccard.good{border:1px solid rgba(0,212,170,.15);background:rgba(0,212,170,.02)}
+.ccard.good h4{color:#00d4aa;font-size:.82em;margin-bottom:3px}
+@media(max-width:500px){.compare{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="nav">
+<a class="on" href="#s0">인트로</a><a href="#s1">진형</a><a href="#s2">삼각형</a><a href="#s3">간격</a><a href="#s4">존</a><a href="#s5">오프더볼</a><a href="#s6">수비전환</a><a href="#s7">마무리</a>
+</div>
+
+<section class="sec" id="s0">
+<h1>⚽ 축구는 혼자 하는 게 아니다</h1>
+<p>개인기 좋은 11명이 각자 뛰면 → <span class="warn">지는 팀</span><br>약속을 지키는 11명이 함께 뛰면 → <span class="em">이기는 팀</span></p>
+<div class="hl"><span class="em">핵심:</span> 축구는 "빈 공간을 만들고 → 그 공간을 활용하는" 게임이다.</div>
+</section>
+
+<section class="sec" id="s1">
+<h2>① 왜 진형이 중요한가?</h2>
+<p>진형 = <span class="em">"이 공간은 네가 책임져"</span>라는 뜻.</p>
+<div class="cv-wrap" id="cw1"><canvas id="c1"></canvas><div class="cv-instr">👆 버튼을 눌러 비교</div></div>
+<div class="btns"><button class="bt on" onclick="setAct(this);demo1('chaos')">❌ 진형 없음</button><button class="bt" onclick="setAct(this);demo1('f433')">✅ 4-3-3 진형</button></div>
+<div class="compare"><div class="ccard bad"><h4>❌ 진형 없이 뛰면</h4>공 가진 사람한테 5명 몰림<br>뒤에 아무도 없어 역습에 무방비<br>체력 2배 소모 (쓸데없이 뜀)</div><div class="ccard good"><h4>✅ 진형이 있으면</h4>각자 담당 구역이 명확<br>패스할 동료가 항상 보임<br>체력 효율적 사용</div></div>
+<div class="hl"><strong>결론:</strong> 진형은 "너 여기 서" 가 아니라 <span class="em">"이 공간은 네가 책임져"</span>라는 뜻이다.</div>
+</section>
+
+<section class="sec" id="s2">
+<h2>② 삼각형의 원리</h2>
+<p>축구 전술의 기본 단위는 <span class="em">2개의 패스 옵션</span>을 만드는 삼각형이다.</p>
+<div class="cv-wrap" id="cw2"><canvas id="c2"></canvas><div class="cv-instr">👆 비교</div></div>
+<div class="btns"><button class="bt on" onclick="setAct(this);demo2('line')">❌ 일직선</button><button class="bt" onclick="setAct(this);demo2('tri')">✅ 삼각형</button></div>
+<div class="hl">삼각형이 안 보이면? → <span class="em">공 없는 사람이 움직여서</span> 삼각형을 만들어야 한다.</div>
+</section>
+
+<section class="sec" id="s3">
+<h2>③ 간격 — 10~15m</h2>
+<p>동료와 <span class="em">10~15m</span> 간격이 이상적. "소리 지르면 들리는 거리".</p>
+<div class="cv-wrap" id="cw3"><canvas id="c3"></canvas><div class="cv-instr">👆 비교</div></div>
+<div class="btns"><button class="bt" onclick="setAct(this);demo3('tight')">5m (너무 가까움)</button><button class="bt on" onclick="setAct(this);demo3('good')">✅ 12m (적절)</button><button class="bt" onclick="setAct(this);demo3('wide')">25m (너무 멀다)</button></div>
+</section>
+
+<section class="sec" id="s4">
+<h2>④ 존(구역) 지키기</h2>
+<p>축구장을 구역으로 나눠서 각자 담당.</p>
+<div class="cv-wrap" id="cw4"><canvas id="c4"></canvas><div class="cv-instr">👆 확인</div></div>
+<div class="btns"><button class="bt on" onclick="setAct(this);demo4('zone')">24존 보기</button><button class="bt" onclick="setAct(this);demo4('player')">선수별 담당</button></div>
+</section>
+
+<section class="sec" id="s5">
+<h2>⑤ 공 없을 때가 더 중요하다</h2>
+<p>90분 중 공 가진 시간 = <span class="em">2~3분</span>. 나머지 87분이 승패를 가른다.</p>
+<div class="cv-wrap" id="cw5"><canvas id="c5"></canvas><div class="cv-instr">👆 비교</div></div>
+<div class="btns"><button class="bt on" onclick="setAct(this);demo5('pull')">당겨서 공간</button><button class="bt" onclick="setAct(this);demo5('run')">침투 런</button><button class="bt" onclick="setAct(this);demo5('over')">오버래핑</button><button class="bt" onclick="setAct(this);demo5('switch')">사이드 전환</button></div>
+</section>
+
+<section class="sec" id="s6">
+<h2>⑥ 5초 룰 (수비 전환)</h2>
+<p>공 뺏기면 <span class="em">5초 안에</span> 가장 가까운 사람이 압박 + 나머지 존 복귀.</p>
+<div class="cv-wrap" id="cw6"><canvas id="c6"></canvas><div class="cv-instr">👆 비교</div></div>
+<div class="btns"><button class="bt on" onclick="setAct(this);demo6('bad')">❌ 전환 안 하면</button><button class="bt" onclick="setAct(this);demo6('good')">✅ 즉시 전환</button></div>
+</section>
+
+<section class="sec" id="s7">
+<h2>🏆 마무리</h2>
+<div class="qbox"><strong>기억할 것 3가지:</strong><br>1. <span class="em">내 존을 지켜라</span><br>2. <span class="em">삼각형을 만들어라</span> — 공 없을 때 움직여서 패스 옵션 2개<br>3. <span class="em">뺏기면 5초</span> — 즉시 압박 + 존 복귀<br><br>이 3개만 하면 우리는 <span class="em">팀</span>이 된다.</div>
+</section>
+
+<div style="height:60px"></div>
+<script>
+function setAct(el){var p=el.parentElement;if(p){var bs=p.querySelectorAll('.bt');for(var i=0;i<bs.length;i++)bs[i].classList.remove('on')}el.classList.add('on')}
+function initCv(id,wid){var c=document.getElementById(id),w=document.getElementById(wid);if(!c||!w)return null;function rs(){c.width=w.clientWidth;c.height=w.clientHeight}rs();window.addEventListener('resize',rs);return{c:c,x:c.getContext('2d'),rs:rs}}
+function dp(x,w,h){x.fillStyle='#1a472a';x.fillRect(0,0,w,h);x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=1;x.strokeRect(4,4,w-8,h-8);x.beginPath();x.moveTo(4,h/2);x.lineTo(w-4,h/2);x.stroke();x.beginPath();x.arc(w/2,h/2,h*.12,0,Math.PI*2);x.stroke();x.strokeRect(w*.3,4,w*.4,h*.15);x.strokeRect(w*.3,h-4-h*.15,w*.4,h*.15)}
+function dot(x,px,py,r,col,lb){x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,Math.PI*2);x.fill();if(lb){x.fillStyle='#fff';x.font='bold '+Math.max(7,r*.9)+'px "Noto Sans KR"';x.textAlign='center';x.fillText(lb,px,py+r+10)}}
+function arr(x,x1,y1,x2,y2,col,ds){x.strokeStyle=col;x.lineWidth=1.5;if(ds)x.setLineDash([4,3]);else x.setLineDash([]);x.beginPath();x.moveTo(x1,y1);x.lineTo(x2,y2);x.stroke();var a=Math.atan2(y2-y1,x2-x1),hl=6;x.fillStyle=col;x.beginPath();x.moveTo(x2,y2);x.lineTo(x2-hl*Math.cos(a-.4),y2-hl*Math.sin(a-.4));x.lineTo(x2-hl*Math.cos(a+.4),y2-hl*Math.sin(a+.4));x.fill();x.setLineDash([])}
+function txt(x,t,px,py,col,sz){x.fillStyle=col;x.font='bold '+sz+'px "Noto Sans KR"';x.textAlign='center';x.fillText(t,px,py)}
+
+var cv1=initCv('c1','cw1'),cv2=initCv('c2','cw2'),cv3=initCv('c3','cw3'),cv4=initCv('c4','cw4'),cv5=initCv('c5','cw5'),cv6=initCv('c6','cw6');
+
+function demo1(m){if(!cv1)return;cv1.rs();var x=cv1.x,w=cv1.c.width,h=cv1.c.height,r=Math.max(5,w*.012),fs=Math.max(9,w*.016);dp(x,w,h);
+if(m==='chaos'){var ps=[[.3,.3],[.35,.35],[.4,.25],[.32,.4],[.45,.32],[.5,.28],[.38,.45],[.42,.38],[.48,.42],[.55,.35]];dot(x,w*.5,h*.9,r+2,'#ef6b4a','GK');for(var i=0;i<ps.length;i++)dot(x,w*ps[i][0],h*ps[i][1],r,'#ef6b4a');x.fillStyle='rgba(239,68,68,.12)';x.beginPath();x.arc(w*.4,h*.35,w*.14,0,Math.PI*2);x.fill();txt(x,'모두가 공한테 몰림!',w*.4,h*.16,'#ef4444',fs);txt(x,'뒤에 아무도 없음',w*.7,h*.7,'#ef4444',fs)}
+else{var f=[[.15,.75],[.38,.78],[.62,.78],[.85,.75],[.25,.52],[.5,.5],[.75,.52],[.15,.3],[.5,.25],[.85,.3]],lb=['LB','CB','CB','RB','CM','CM','CM','LW','ST','RW'];dot(x,w*.5,h*.92,r+2,'#00d4aa','GK');for(var i=0;i<f.length;i++)dot(x,w*f[i][0],h*f[i][1],r,'#00d4aa',lb[i]);txt(x,'각자 구역이 명확!',w*.5,h*.12,'#00d4aa',fs)}}
+
+function demo2(m){if(!cv2)return;cv2.rs();var x=cv2.x,w=cv2.c.width,h=cv2.c.height,r=Math.max(5,w*.012),fs=Math.max(9,w*.015);dp(x,w,h);
+if(m==='line'){dot(x,w*.5,h*.7,r,'#ef6b4a','A');dot(x,w*.5,h*.5,r,'#ef6b4a','B');dot(x,w*.5,h*.3,r,'#ef6b4a','C');arr(x,w*.5,h*.67,w*.5,h*.53,'#ef4444');dot(x,w*.45,h*.58,r-1,'#888','상대');txt(x,'일직선 = 상대 1명이 패스 차단',w*.5,h*.15,'#ef4444',fs)}
+else{dot(x,w*.5,h*.7,r,'#00d4aa','A');dot(x,w*.35,h*.45,r,'#00d4aa','B');dot(x,w*.65,h*.45,r,'#00d4aa','C');arr(x,w*.48,h*.67,w*.37,h*.48,'#00d4aa');arr(x,w*.52,h*.67,w*.63,h*.48,'#00d4aa');x.strokeStyle='rgba(0,212,170,.12)';x.beginPath();x.moveTo(w*.5,h*.7);x.lineTo(w*.35,h*.45);x.lineTo(w*.65,h*.45);x.closePath();x.stroke();txt(x,'삼각형 = 패스 옵션 2개!',w*.5,h*.15,'#00d4aa',fs)}}
+
+function demo3(m){if(!cv3)return;cv3.rs();var x=cv3.x,w=cv3.c.width,h=cv3.c.height,r=Math.max(5,w*.012),fs=Math.max(8,w*.014);dp(x,w,h);var g=m==='tight'?.04:m==='good'?.12:.25,col=m==='good'?'#00d4aa':'#ef6b4a',cx=w*.5,cy=h*.5;
+dot(x,cx,cy,r,col,'나');dot(x,cx-w*g,cy-h*g*.6,r,col,'동료1');dot(x,cx+w*g,cy-h*g*.6,r,col,'동료2');
+if(m==='tight'){x.fillStyle='rgba(239,68,68,.12)';x.beginPath();x.arc(cx,cy,w*.08,0,Math.PI*2);x.fill();dot(x,cx+w*.06,cy+h*.02,r-1,'#888','상대');txt(x,'5m = 상대 1명이 3명 동시 압박',w*.5,h*.15,'#ef4444',fs)}
+else if(m==='good'){txt(x,'12m = 패스 가능 + 압박 분산',w*.5,h*.15,'#00d4aa',fs);txt(x,'"소리 지르면 들리는 거리"',w*.5,h*.88,'rgba(255,255,255,.3)',fs)}
+else{x.strokeStyle='rgba(239,68,68,.3)';x.setLineDash([4,3]);x.beginPath();x.moveTo(cx,cy);x.lineTo(cx-w*g,cy-h*g*.6);x.stroke();x.setLineDash([]);txt(x,'25m = 패스가 끊김',w*.5,h*.15,'#ef4444',fs)}}
+
+function demo4(m){if(!cv4)return;cv4.rs();var x=cv4.x,w=cv4.c.width,h=cv4.c.height,r=Math.max(5,w*.01);dp(x,w,h);
+var cols=6,rows=4;for(var rr=0;rr<rows;rr++)for(var cc=0;cc<cols;cc++){var zx=4+cc*(w-8)/cols,zy=4+rr*(h-8)/rows,zw=(w-8)/cols,zh=(h-8)/rows;x.fillStyle=m==='player'&&rr>=1?'rgba(0,212,170,.08)':'rgba(255,255,255,.02)';x.fillRect(zx,zy,zw,zh);x.strokeStyle='rgba(255,255,255,.06)';x.strokeRect(zx,zy,zw,zh);if(m==='zone'){x.fillStyle='rgba(255,255,255,.2)';x.font=Math.max(7,w*.012)+'px "Noto Sans KR"';x.textAlign='center';x.fillText(rr*cols+cc+1+'',zx+zw/2,zy+zh/2+3)}}
+if(m==='player'){dot(x,w*.5,h*.9,r,'#f59e0b','GK');dot(x,w*.15,h*.78,r,'#3b82f6','LB');dot(x,w*.38,h*.8,r,'#3b82f6','CB');dot(x,w*.62,h*.8,r,'#3b82f6','CB');dot(x,w*.85,h*.78,r,'#3b82f6','RB');dot(x,w*.35,h*.58,r,'#8b5cf6','DM');dot(x,w*.65,h*.58,r,'#8b5cf6','DM');dot(x,w*.5,h*.4,r,'#00d4aa','AM');dot(x,w*.85,h*.35,r,'#00d4aa','RW');dot(x,w*.4,h*.25,r,'#ef4444','SS');dot(x,w*.5,h*.15,r,'#ef4444','ST')}
+else{txt(x,'축구장 = 24개 존',w*.5,h-12,'#00d4aa',Math.max(9,w*.015))}}
+
+function demo5(m){if(!cv5)return;cv5.rs();var x=cv5.x,w=cv5.c.width,h=cv5.c.height,r=Math.max(5,w*.012),fs=Math.max(8,w*.014);dp(x,w,h);
+if(m==='pull'){dot(x,w*.5,h*.5,r,'#00d4aa','공');dot(x,w*.5,h*.35,r,'#888','수비');dot(x,w*.4,h*.3,r,'#f59e0b','A');arr(x,w*.4,h*.3,w*.35,h*.45,'#f59e0b',1);x.fillStyle='rgba(0,212,170,.12)';x.fillRect(w*.42,h*.2,w*.16,h*.1);txt(x,'A가 내려오면 → 공간 생김',w*.5,h*.12,'#00d4aa',fs);txt(x,'빈 공간!',w*.5,h*.26,'#00d4aa',fs)}
+else if(m==='run'){dot(x,w*.5,h*.5,r,'#00d4aa','공');dot(x,w*.5,h*.35,r,'#888','수비');dot(x,w*.6,h*.38,r,'#ef4444','B');arr(x,w*.6,h*.38,w*.55,h*.2,'#ef4444',1);txt(x,'B가 수비 뒤로 침투!',w*.5,h*.12,'#ef4444',fs)}
+else if(m==='over'){dot(x,w*.2,h*.45,r,'#00d4aa','윙');dot(x,w*.15,h*.6,r,'#3b82f6','LB');arr(x,w*.15,h*.6,w*.12,h*.3,'#3b82f6',1);txt(x,'풀백이 윙 바깥으로 추월!',w*.5,h*.12,'#3b82f6',fs)}
+else{dot(x,w*.2,h*.5,r,'#00d4aa','공');arr(x,w*.2,h*.5,w*.8,h*.4,'#f59e0b',1);dot(x,w*.8,h*.4,r,'#f59e0b','RW');txt(x,'왼쪽 막히면 → 오른쪽 전환!',w*.5,h*.12,'#f59e0b',fs)}}
+
+function demo6(m){if(!cv6)return;cv6.rs();var x=cv6.x,w=cv6.c.width,h=cv6.c.height,r=Math.max(5,w*.012),fs=Math.max(8,w*.014);dp(x,w,h);
+if(m==='bad'){var ps=[[.3,.3],[.35,.35],[.4,.28],[.45,.32]];for(var i=0;i<ps.length;i++)dot(x,w*ps[i][0],h*ps[i][1],r,'#ef6b4a');dot(x,w*.7,h*.6,r+1,'#888','상대');arr(x,w*.7,h*.6,w*.6,h*.3,'#ef4444',1);x.fillStyle='rgba(239,68,68,.08)';x.fillRect(w*.5,h*.45,w*.35,h*.3);txt(x,'전환 안하면 → 역습 실점',w*.5,h*.12,'#ef4444',fs);txt(x,'여기가 빈다',w*.67,h*.58,'#ef4444',Math.max(7,w*.012))}
+else{dot(x,w*.5,h*.45,r,'#00d4aa','압박');dot(x,w*.7,h*.55,r+1,'#888','상대');arr(x,w*.5,h*.45,w*.65,h*.53,'#00d4aa');dot(x,w*.3,h*.65,r,'#3b82f6','복귀');dot(x,w*.6,h*.7,r,'#3b82f6','복귀');dot(x,w*.8,h*.7,r,'#3b82f6','복귀');arr(x,w*.3,h*.62,w*.3,h*.72,'#3b82f6',1);arr(x,w*.6,h*.67,w*.6,h*.77,'#3b82f6',1);txt(x,'5초! 1명 압박 + 나머지 복귀',w*.5,h*.12,'#00d4aa',fs)}}
+
+setTimeout(function(){demo1('chaos')},80);setTimeout(function(){demo2('line')},120);setTimeout(function(){demo3('good')},160);setTimeout(function(){demo4('zone')},200);setTimeout(function(){demo5('pull')},240);setTimeout(function(){demo6('bad')},280);
+
+var secs=document.querySelectorAll('.sec'),navs=document.querySelectorAll('.nav a');
+window.addEventListener('scroll',function(){var st=window.scrollY+60;for(var i=secs.length-1;i>=0;i--){if(secs[i].offsetTop<=st){for(var j=0;j<navs.length;j++)navs[j].classList.remove('on');navs[i].classList.add('on');break}}});
+for(var i=0;i<navs.length;i++){(function(a){function go(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));if(t)window.scrollTo({top:t.offsetTop-48,behavior:'smooth'})}a.addEventListener('click',go);a.addEventListener('touchend',go)})(navs[i])}
+
+// iOS touch fix
+document.querySelectorAll('.bt').forEach(function(b){
+  b.addEventListener('touchend',function(e){
+    e.preventDefault();
+    this.click();
+  });
+});
+</script>
+</body>
+</html>

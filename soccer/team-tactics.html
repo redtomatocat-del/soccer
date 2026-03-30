@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3-2반 팀전술 브리핑</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans KR',sans-serif;background:#0a0f14;color:#d8dee6;line-height:1.8}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,20,.97);border-bottom:1px solid rgba(0,212,170,.12);padding:0 8px;display:flex;overflow-x:auto}.nav a{-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;flex-shrink:0;padding:11px 11px;font-size:.68em;font-weight:600;color:rgba(255,255,255,.35);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}.nav a{-webkit-tap-highlight-color:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.nav a:hover,.nav a.on{color:#00d4aa;border-bottom-color:#00d4aa}
+.s{padding:52px 16px 40px;max-width:700px;margin:0 auto}
+h1{font-size:1.4em;font-weight:900;color:#00d4aa;margin-bottom:8px}h2{font-size:1.1em;font-weight:800;color:#fff;margin:24px 0 8px}h3{font-size:.92em;font-weight:700;color:#f59e0b;margin:16px 0 6px}
+p{font-size:.88em;color:rgba(255,255,255,.55);margin-bottom:10px}
+.em{color:#00d4aa;font-weight:700}.warn{color:#ef4444;font-weight:700}
+.hl{background:rgba(0,212,170,.05);border-left:4px solid #00d4aa;padding:12px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:.88em;line-height:1.8}
+.big{font-size:1em;font-weight:700;color:#fff;text-align:center;padding:16px;background:rgba(0,0,0,.3);border-radius:10px;margin:14px 0;line-height:1.9}
+.pitch{position:relative;width:100%;max-width:460px;margin:14px auto;aspect-ratio:105/68;background:#1a472a;border-radius:10px;border:2px solid #2a5e3a;overflow:hidden}
+.pitch::before{content:'';position:absolute;top:50%;left:4%;right:4%;height:1px;background:rgba(255,255,255,.12)}
+.pitch::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.1)}
+.pp{position:absolute;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:900;color:#000;transform:translate(-50%,-50%)}
+.pp .nm{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);font-size:6px;color:#fff;white-space:nowrap;font-weight:500}
+.pp.gk{background:#6b7280}.pp.df{background:#3b82f6}.pp.dm{background:#8b5cf6}.pp.cm{background:#a78bfa}.pp.am{background:#00d4aa}.pp.fw{background:#ef4444}.pp.rw{background:#f59e0b}
+.c{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:12px 14px;margin:8px 0;font-size:.85em;line-height:1.8}
+.c h4{font-size:.9em;font-weight:700;margin-bottom:4px}
+.atk{border-left:3px solid #ef4444}.atk h4{color:#ef4444}
+.def{border-left:3px solid #3b82f6}.def h4{color:#3b82f6}
+.trn{border-left:3px solid #00d4aa}.trn h4{color:#00d4aa}
+.pos{border-left:3px solid #f59e0b}.pos h4{color:#f59e0b}
+.mid{border-left:3px solid #a78bfa}.mid h4{color:#a78bfa}
+.rt{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:5px 0;font-size:.85em}.rt .st{padding:3px 8px;background:rgba(255,255,255,.04);border-radius:3px;color:rgba(255,255,255,.5)}.rt .ar{color:#00d4aa;font-weight:900}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.rc{padding:8px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);border-radius:7px;font-size:.78em;line-height:1.6}.rc .rn{font-weight:900;color:#fff}.rc .rp{color:#00d4aa;font-size:.82em;font-weight:700}.rc .rj{color:rgba(255,255,255,.38);margin-top:2px}
+.tl .tp{padding:10px 12px;border-left:3px solid;margin:6px 0;border-radius:0 7px 7px 0;background:rgba(255,255,255,.015);font-size:.85em;line-height:1.7}.tp h4{font-size:.9em;font-weight:700;margin-bottom:3px}
+.tp.t1{border-color:#ef4444}.tp.t1 h4{color:#ef4444}.tp.t2{border-color:#f59e0b}.tp.t2 h4{color:#f59e0b}.tp.t3{border-color:#3b82f6}.tp.t3 h4{color:#3b82f6}.tp.t4{border-color:#8b5cf6}.tp.t4 h4{color:#8b5cf6}
+.tag{display:inline-block;padding:5px 12px;border-radius:5px;font-size:.75em;font-weight:700;margin:3px;background:rgba(0,212,170,.08);color:#00d4aa}
+@media(max-width:600px){.rg{grid-template-columns:1fr}.pp{width:24px;height:24px;font-size:6px}}
+</style>
+</head>
+<body>
+<div class="nav"><a class="on" href="#s0">진형</a><a href="#s1">포지셔널</a><a href="#s2">미드필더</a><a href="#s3">포워드</a><a href="#s4">공격루트</a><a href="#s5">수비</a><a href="#s6">오프더볼</a><a href="#s7">90분</a><a href="#s8">약속</a><a href="#s9">임무</a></div>
+
+<!-- 0. 진형 -->
+<section class="s" id="s0">
+<h1>3-2반 전술 운용 매뉴얼</h1>
+<div class="big">기본 진형 <span class="em">4-3-3</span><br>수비 전환 시 <span class="warn">4-5-1</span></div>
+
+<h2>공격 시 4-3-3</h2>
+<div class="pitch">
+<div class="pp fw" style="left:22%;top:18%"><div class="nm">이준현 LW</div>LW</div>
+<div class="pp fw" style="left:50%;top:13%"><div class="nm">조승현 CF</div>CF</div>
+<div class="pp rw" style="left:78%;top:18%"><div class="nm">황다연 RW</div>RW</div>
+<div class="pp am" style="left:50%;top:36%"><div class="nm">이연우 AM</div>AM</div>
+<div class="pp cm" style="left:35%;top:52%"><div class="nm">고민기 CM</div>CM</div>
+<div class="pp dm" style="left:65%;top:56%"><div class="nm">김해담 DM</div>DM</div>
+<div class="pp df" style="left:14%;top:76%"><div class="nm">안준호 LB</div>LB</div>
+<div class="pp df" style="left:38%;top:80%"><div class="nm">조승범 CB</div>CB</div>
+<div class="pp df" style="left:62%;top:80%"><div class="nm">이준서 CB</div>CB</div>
+<div class="pp df" style="left:86%;top:76%"><div class="nm">권민찬 RB</div>RB</div>
+<div class="pp gk" style="left:50%;top:93%"><div class="nm">홍지운 GK</div>GK</div>
+</div>
+<p>미드필더 3명: 김해담(DM 수비형) — 고민기(CM 링커) — 이연우(AM 공격형/프리롤). 포워드 3명: 이준현(LW) — 조승현(CF/False9) — 황다연(RW).</p>
+
+<h2>수비 전환 시 4-5-1</h2>
+<div class="pitch">
+<div class="pp fw" style="left:50%;top:16%"><div class="nm">조승현 CF</div>CF</div>
+<div class="pp fw" style="left:12%;top:38%"><div class="nm">이준현 LM</div>LM</div>
+<div class="pp am" style="left:32%;top:42%"><div class="nm">이연우 CM</div>CM</div>
+<div class="pp cm" style="left:50%;top:46%"><div class="nm">고민기 CM</div>CM</div>
+<div class="pp dm" style="left:68%;top:42%"><div class="nm">김해담 DM</div>DM</div>
+<div class="pp rw" style="left:88%;top:38%"><div class="nm">황다연 RM</div>RM</div>
+<div class="pp df" style="left:14%;top:76%"><div class="nm">안준호 LB</div>LB</div>
+<div class="pp df" style="left:38%;top:80%"><div class="nm">조승범 CB</div>CB</div>
+<div class="pp df" style="left:62%;top:80%"><div class="nm">이준서 CB</div>CB</div>
+<div class="pp df" style="left:86%;top:76%"><div class="nm">권민찬 RB</div>RB</div>
+<div class="pp gk" style="left:50%;top:93%"><div class="nm">홍지운 GK</div>GK</div>
+</div>
+<p>볼 상실 시 양 윙어(이준현, 황다연)가 미드필더 라인까지 내려와 5명의 중원 장벽을 형성한다. 조승현만 최전방에서 상대 빌드업을 1차 방해한다.</p>
+</section>
+
+<!-- 1. 포지셔널 플레이 -->
+<section class="s" id="s1">
+<h2>포지셔널 플레이 4원칙</h2>
+
+<div class="c pos"><h4>원칙 1: 삼각형 편대 유지</h4>
+볼 소유자 주변에 최소 2명의 패스 옵션이 존재해야 한다. 부족하면 공 없는 선수가 움직여서 삼각형을 형성한다.<br>
+<span class="em">"동료 2명이 보이면 좋은 드리블. 안 보이면 패스해서 삼각형을 만든다."</span></div>
+
+<div class="c pos"><h4>원칙 2: 이동 시 공간 보충</h4>
+이준현 안쪽 침투 → 조승현이 왼쪽 이동. 조승현 내려옴 → 이연우가 전진. 이연우 측면 이동 → 황다연이 중앙 진입.<br>
+1명이 이동하면 반드시 1명이 해당 공간을 채운다.</div>
+
+<div class="c pos"><h4>원칙 3: 피치 폭 활용</h4>
+양 윙어가 터치라인 근처까지 벌려서 상대 수비 라인을 늘린다. 양쪽이 벌리면 중앙에 공간이 발생하며, 이연우와 고민기가 해당 공간을 활용한다.</div>
+
+<div class="c pos"><h4>원칙 4: 패스 → 공간 → 드리블 순서</h4>
+패스를 통해 상대를 움직이고, 그로 인해 발생한 빈 공간에서 드리블 또는 침투를 실행한다. 볼 수신 즉시 드리블을 시도하는 것은 비효율적이다.</div>
+</section>
+
+<!-- 2. 미드필더 -->
+<section class="s" id="s2">
+<h2>미드필더 라인: 3명의 역할 구분</h2>
+
+<div class="c mid"><h4>DM 김해담 — 수비형 미드필더</h4>
+포백 앞 1차 방어선. 고민기와 10~15m 간격을 유지하며 중원 공간을 커버한다.<br>
+• 고민기 전진 시 중앙을 단독 커버. 동시에 올라가지 않는다.<br>
+• 상대 볼 소유자에게 끈질기게 접근하여 전진을 지연시킨다.<br>
+• 볼 확보 시 1~2터치로 고민기에게 연결한다.<br>
+<span class="em">김해담의 활동량이 중원 수비 안정성을 결정한다.</span></div>
+
+<div class="c mid"><h4>CM 고민기 — 링커 (수비↔공격 연결축)</h4>
+볼 탈취 후 공격진에게 패스를 공급하여 공격을 개시한다.<br>
+• 빌드업 순서: ①이연우 → ②조승현 → ③황다연 → ④이준현 → ⑤조승범(백패스)<br>
+• 수비 시 김해담과 더블 피봇 형성. 공격 시 한 줄 전진하여 패스 옵션 제공.<br>
+<span class="em">빌드업은 "판단"이 아닌 "순서"로 운용한다.</span></div>
+
+<div class="c mid"><h4>AM 이연우 — 공격형 미드필더 / 프리롤</h4>
+공격의 핵심 엔진. 포지션에 구애받지 않고 자유롭게 움직이되, 포지셔널 플레이 원칙 안에서 운용한다.<br>
+• 볼 수신 → 좌우 확인(0.5초) → 패스 옵션 2명 이상 시 드리블 전진 허용<br>
+• 패스 옵션 부족 → 패스로 삼각형 형성<br>
+• 상대 2명 이상 집중 → 반대편 공간의 동료에게 패스<br>
+• FK/CK 전담. 후반 60분 이후 수비 가담 면제(벤치 지시).<br>
+<span class="em">"동료 2명이 보이면 좋은 드리블. 안 보이면 패스."</span></div>
+</section>
+
+<!-- 3. 포워드 -->
+<section class="s" id="s3">
+<h2>포워드 라인: 공격과 수비 모두</h2>
+<p>포워드 3명은 공격 시 피치 폭 전체를 활용하고, 수비 시 미드필더 라인까지 내려와 4-5-1을 형성한다.</p>
+
+<div class="c atk"><h4>LW 이준현 — 인사이드 포워드</h4>
+<b>공격:</b> 왼쪽 터치라인에서 출발 → 안쪽으로 커팅 → 양발 슈팅. 조승현과 원투 패스. 황다연 크로스 시 마무리 위치 선점. PK 전담.<br>
+<b>수비:</b> 미드필더 라인(LM)까지 복귀하여 상대 RB 전진을 1차 견제.</div>
+
+<div class="c atk"><h4>CF 조승현 — False 9</h4>
+<b>공격:</b> 중앙에서 시작, 빌드업 시 내려와서 볼 수신 → 상대 CB 끌어냄 → 1~2터치 연계. 이준현 커팅 시 왼쪽으로 벌려서 폭 유지. 공간 시 6.3초 스프린트.<br>
+<b>수비:</b> 최전방에서 상대 빌드업 1차 방해(전방 압박). 빌드업 방향을 한쪽으로 유도.</div>
+
+<div class="c atk"><h4>RW 황다연 — 후반 엔진</h4>
+<b>공격:</b> 오른쪽 터치라인에서 넓게 → 침투 후 크로스 또는 안쪽 커팅. 후반 60분~: 중앙 이동, 이연우의 공격 설계 인수.<br>
+<b>수비:</b> 미드필더 라인(RM)까지 복귀. 권민찬(RB) 전방에서 협력 수비.</div>
+
+<div class="hl"><span class="em">핵심:</span> 양 윙어(이준현, 황다연)의 수비 복귀가 4-5-1 전환의 핵심이다. 공격 후 즉각 복귀하는 습관이 팀 수비를 결정한다.</div>
+</section>
+
+<!-- 4. 공격 루트 -->
+<section class="s" id="s4">
+<h2>공격 루트</h2>
+
+<div class="c atk"><h4>루트 1: 이준현 인사이드 커팅</h4>
+<div class="rt"><span class="st">이준현 왼쪽</span><span class="ar">→</span><span class="st">안쪽 커팅</span><span class="ar">→</span><span class="st">양발 슈팅</span></div>
+조승현이 중앙에서 내려와 상대 CB를 끌어내어 이준현 앞 공간 생성.</div>
+
+<div class="c atk"><h4>루트 2: 조승현 False 9 공간 생성</h4>
+<div class="rt"><span class="st">조승현 내려옴</span><span class="ar">→</span><span class="st">상대 CB 끌어냄</span><span class="ar">→</span><span class="st">이준현/황다연 침투</span></div>
+조승현 볼 수신 → 1~2터치 연계. 공간 발생 시 직접 스프린트.</div>
+
+<div class="c atk"><h4>루트 3: 황다연 크로스</h4>
+<div class="rt"><span class="st">사이드 전환</span><span class="ar">→</span><span class="st">황다연 침투</span><span class="ar">→</span><span class="st">크로스</span><span class="ar">→</span><span class="st">이준현/조승현 마무리</span></div></div>
+
+<div class="c atk"><h4>루트 4: 고민기 역습</h4>
+<div class="rt"><span class="st">고민기 탈취</span><span class="ar">→</span><span class="st">이준현 직접 롱패스</span><span class="ar">→</span><span class="st">침투→슈팅</span></div></div>
+
+<div class="c atk"><h4>루트 5: 이연우 중앙 돌파 (포지셔널 플레이)</h4>
+<div class="rt"><span class="st">이연우 볼</span><span class="ar">→</span><span class="st">좌우 확인</span><span class="ar">→</span><span class="st">옵션 2명+이면 드리블</span><span class="ar">→</span><span class="st">집중 시 반대편 패스</span></div></div>
+</section>
+
+<!-- 5. 수비 -->
+<section class="s" id="s5">
+<h2>수비 운용</h2>
+
+<div class="c def"><h4>대형 전환: 4-3-3 → 4-5-1</h4>
+볼 상실 시 양 윙어가 미드필더 라인까지 내려와 5명의 중원 장벽을 형성한다.</div>
+
+<div class="c def"><h4>라인 컨트롤 (리더: 조승범)</h4>
+"올려!" → 전진 / "내려!" → 후퇴 / "좁혀!" → 수축. 조승범 콜 없이 개인 판단으로 라인 이탈하지 않는다. 이준서는 조승범과 5m 간격을 유지한다.</div>
+
+<div class="c def"><h4>간격 및 포지셔닝</h4>
+포백-미드필더 라인 간격 10~15m 이내 유지. 간격이 벌어지면 상대가 라인 사이에서 볼을 수신한다. 미드필더 5명의 좌우 간격도 촘촘하게 유지하여 중앙을 우선 보호.</div>
+
+<div class="c def"><h4>압박 강도 조절</h4>
+무조건적인 전방 압박은 지양한다. 아군 진영에서 상대를 기다리는 것이 기본.<br>
+<b>압박 시점:</b> 상대가 측면으로 몰렸을 때 / 컨트롤 미스 발생 시<br>
+<b>압박 방식:</b> 최근접 선수 1차 압박 + 주변 1~2명 협력 → 나머지는 자기 구역 유지</div>
+
+<div class="c def"><h4>커버링</h4>
+수비가 뚫릴 경우 최근접 선수가 즉시 커버 진입. 풀백 돌파 시 김해담/고민기가 측면으로 이동하여 커버. 커버 진입 시 원래 위치는 다른 선수가 채운다(원칙 2).</div>
+</section>
+
+<!-- 6. 오프더볼 -->
+<section class="s" id="s6">
+<h2>오프더볼 무브먼트</h2>
+
+<h3>고민기 볼 탈취 시 — 10명 각각</h3>
+<div class="c trn"><h4>이준현</h4>왼쪽에서 안쪽 침투 준비. 고민기 롱패스 수신 대기.</div>
+<div class="c trn"><h4>조승현</h4>내려와서 볼 수신 준비. 이준현과 반대 방향 이동.</div>
+<div class="c trn"><h4>이연우</h4>고민기 쪽으로 접근하여 패스 수신 준비 (메인 루트).</div>
+<div class="c trn"><h4>황다연</h4>오른쪽 터치라인으로 벌림 → 중앙 공간 생성.</div>
+<div class="c trn"><h4>김해담</h4>고민기 자리 커버. 동시에 올라가지 않는다.</div>
+<div class="c trn"><h4>조승범</h4>"올려!" 콜 → 라인 전진 → 갭 축소.</div>
+
+<h3>이연우 볼 소유 시</h3>
+<div class="c trn"><h4>이준현</h4>수비 뒤로 침투 런. "이연우가 시선 끌면 반대로."</div>
+<div class="c trn"><h4>조승현</h4>이연우 8~10m 앞 대기 = 패스 옵션(삼각형 꼭짓점).</div>
+<div class="c trn"><h4>황다연</h4>오른쪽에서 안쪽 대각선 런 = 제3의 움직임.</div>
+<div class="c trn"><h4>고민기</h4>이연우 뒤 안전망. 볼 상실 시 즉시 회수.</div>
+</section>
+
+<!-- 7. 90분 -->
+<section class="s" id="s7">
+<h2>시간대별 운용</h2>
+<div class="tl">
+<div class="tp t1"><h4>0~30분: 적극 공격</h4>이연우 체력 확보 시간대. 공격 빈도를 높이고 선제골을 확보한다.</div>
+<div class="tp t2"><h4>30~45분: 균형</h4>볼 소유 시간 축소, 빠른 전개. 조승현·황다연 비중 증가. 세트피스 활용.</div>
+<div class="tp t3"><h4>46~60분: 전환</h4>이연우 체력 하락. 황다연 중앙 이동 시작. 역습 위주 전환.</div>
+<div class="tp t4"><h4>60~90분: 수비 중심</h4>이연우 수비 면제(벤치 지시). 황다연이 공격 엔진 인수. 수비 라인 하강. 이준현 역습 침투 집중.</div>
+</div>
+</section>
+
+<!-- 8. 약속 -->
+<section class="s" id="s8">
+<h2>팀 약속 사항</h2>
+<div class="hl" style="font-size:.95em">
+<span class="em">1.</span> 고민기 빌드업 순서: 이연우→조승현→황다연→이준현→조승범(백패스)<br><br>
+<span class="em">2.</span> 조승현 압박 수신 시: 이연우 또는 이준현에게만 패스<br><br>
+<span class="em">3.</span> 이연우 후반 60분: 수비 가담 면제 (벤치 지시)<br><br>
+<span class="em">4.</span> 이준서-조승범: 5m 간격 유지<br><br>
+<span class="em">5.</span> 드리블 기준: 동료 2명이 패스 거리에 보이면 드리블 허용. 아니면 패스로 삼각형 형성<br><br>
+<span class="em">6.</span> 양 윙어 수비 복귀: 볼 상실 즉시 미드필더 라인까지 복귀 → 4-5-1 형성
+</div>
+</section>
+
+<!-- 9. 선수별 임무 -->
+<section class="s" id="s9">
+<h2>선수별 임무 카드</h2>
+<div class="rg">
+<div class="rc"><div class="rn">⚡ 이준현</div><div class="rp">LW 인사이드FW</div><div class="rj">공격: 왼쪽→안쪽 커팅→슈팅. PK전담.<br>수비: LM까지 복귀, 상대 RB 견제.</div></div>
+<div class="rc"><div class="rn">🗼 조승현</div><div class="rp">CF False9</div><div class="rj">공격: 내려와서 연계+공간 생성. 6.3초 스프린트.<br>수비: 전방 압박, 빌드업 방향 유도.</div></div>
+<div class="rc"><div class="rn">🏃 황다연</div><div class="rp">RW + 후반엔진</div><div class="rj">공격: 침투+크로스. 60분~ 중앙 인수.<br>수비: RM까지 복귀, RB 협력수비.</div></div>
+<div class="rc"><div class="rn">🎯 이연우</div><div class="rp">AM 프리롤</div><div class="rj">패싱 구조 안에서 드리블+패스. FK/CK 전담.<br>60분~ 수비 면제(벤치 지시).</div></div>
+<div class="rc"><div class="rn">🔱 고민기</div><div class="rp">CM 링커</div><div class="rj">탈취→순서대로 연결. 이연우 뒤 안전망.<br>김해담과 더블 피봇 형성.</div></div>
+<div class="rc"><div class="rn">🔗 김해담</div><div class="rp">DM 수비형MF</div><div class="rj">포백 앞 1차 방어. 공간 커버. 1~2터치 연결.<br>고민기와 동시에 올라가지 않는다.</div></div>
+<div class="rc"><div class="rn">⭐ 조승범</div><div class="rp">CB 수비리더</div><div class="rj">"올려/내려/좁혀" 콜. 공중볼 클리어.<br>동료 격려. 안전 패스.</div></div>
+<div class="rc"><div class="rn">🛡️ 이준서</div><div class="rp">CB</div><div class="rj">조승범 5m 이내. 인터셉트. 즉시 연결.</div></div>
+<div class="rc"><div class="rn">💪 권민찬</div><div class="rp">RB</div><div class="rj">상대 LW 끈기 추격. 90분 전체 커버.</div></div>
+<div class="rc"><div class="rn">🛡️ 안준호</div><div class="rp">LB</div><div class="rj">상대 RW 추격 전담. 즉시 패스.</div></div>
+<div class="rc" style="grid-column:1/-1"><div class="rn">🧤 홍지운</div><div class="rp">GK</div><div class="rj">골문 중앙 위치. 몸 벌려 막기. CB에게 짧게 배급. "뒤에 있어!" 콜.</div></div>
+</div>
+
+<div class="big" style="margin-top:16px;font-size:.88em">
+<span class="em">핵심 한 줄:</span><br>
+"패스로 공간을 만들고, 그 공간에서 마무리한다.<br>
+뺏기면 5초 안에 4-5-1 대형을 갖춘다."
+</div>
+</section>
+
+<div style="height:50px"></div>
+<script>
+var ss=document.querySelectorAll('.s'),ns=document.querySelectorAll('.nav a');
+window.addEventListener('scroll',function(){var st=window.scrollY+60;for(var i=ss.length-1;i>=0;i--){if(ss[i].offsetTop<=st){for(var j=0;j<ns.length;j++)ns[j].classList.remove('on');ns[i].classList.add('on');break}}});
+for(var i=0;i<ns.length;i++){(function(a){function go(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));if(t)window.scrollTo({top:t.offsetTop-48,behavior:'smooth'})}a.addEventListener('click',go);a.addEventListener('touchend',go)})(ns[i])}
+</script>
+</body>
+</html>
